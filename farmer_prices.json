@@ -1,6 +1,6 @@
 {
   "source": "https://thefarmer.co.il/",
-  "capturedAt": "2026-11-24T09:10:34+00:00",
+  "capturedAt": "2026-11-30T19:00:36+00:00",
   "mode": "live_site",
   "note": "Public website prices; package weights may be approximate.",
   "products": [
@@ -100,17 +100,6 @@
       "sizeQty": 2.0,
       "unit": "kg",
       "sizeText": "כ2 ק״ג",
-      "approx": true,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
-      "id": "f_76bd367a7071",
-      "name": "מנגו",
-      "category": "פירות",
-      "price": 24,
-      "sizeQty": 1.0,
-      "unit": "kg",
-      "sizeText": "כ1 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -896,17 +885,6 @@
       "url": "https://thefarmer.co.il/"
     },
     {
-      "id": "f_0f588b08524c",
-      "name": "נענע",
-      "category": "ירק עלים",
-      "price": 6,
-      "sizeQty": null,
-      "unit": "unknown",
-      "sizeText": "",
-      "approx": false,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
       "id": "f_9029a9e19c6d",
       "name": "סלרי עלים",
       "category": "ירק עלים",
@@ -986,17 +964,6 @@
     {
       "id": "f_996774616c84",
       "name": "כרוב לבן מהדרין",
-      "category": "ירקות",
-      "price": 15,
-      "sizeQty": null,
-      "unit": "unknown",
-      "sizeText": "",
-      "approx": false,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
-      "id": "f_359f54f5efbd",
-      "name": "כרוב אדום מהדרין",
       "category": "ירקות",
       "price": 15,
       "sizeQty": null,
