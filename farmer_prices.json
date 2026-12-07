@@ -1,14 +1,14 @@
 {
   "source": "https://thefarmer.co.il/",
-  "capturedAt": "2026-11-30T19:00:36+00:00",
+  "capturedAt": "2026-12-07T19:06:27+00:00",
   "mode": "live_site",
   "note": "Public website prices; package weights may be approximate.",
   "products": [
     {
-      "id": "f_9c973eb004f8",
-      "name": "אבוקדו",
+      "id": "f_5f03084db35c",
+      "name": "אבוקדו האס מיוחד",
       "category": "פירות",
-      "price": 14,
+      "price": 15,
       "sizeQty": 1.0,
       "unit": "kg",
       "sizeText": "כ1 ק״ג",
@@ -24,6 +24,17 @@
       "unit": "kg",
       "sizeText": "כ1.5 ק״ג",
       "approx": true,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
+      "id": "f_d858a0ac6367",
+      "name": "גויאבה",
+      "category": "ירקות",
+      "price": 15,
+      "sizeQty": 0.5,
+      "unit": "kg",
+      "sizeText": "0.5 ק״ג",
+      "approx": false,
       "url": "https://thefarmer.co.il/"
     },
     {
@@ -96,10 +107,32 @@
       "id": "f_7df5c8645f5f",
       "name": "מלון",
       "category": "פירות",
-      "price": 22,
+      "price": 25,
       "sizeQty": 2.0,
       "unit": "kg",
       "sizeText": "כ2 ק״ג",
+      "approx": true,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
+      "id": "f_c49ebd068bee",
+      "name": "מלון ספרדי ירוק",
+      "category": "פירות",
+      "price": 30,
+      "sizeQty": 2.4,
+      "unit": "kg",
+      "sizeText": "כ2.4 ק״ג",
+      "approx": true,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
+      "id": "f_76bd367a7071",
+      "name": "מנגו",
+      "category": "פירות",
+      "price": 30,
+      "sizeQty": 1.3,
+      "unit": "kg",
+      "sizeText": "כ1.3 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -137,10 +170,10 @@
       "url": "https://thefarmer.co.il/"
     },
     {
-      "id": "f_19341ea1f501",
-      "name": "רימון ענק",
+      "id": "f_813f46abfc6c",
+      "name": "רימון",
       "category": "פירות",
-      "price": 7,
+      "price": 5,
       "sizeQty": null,
       "unit": "unknown",
       "sizeText": "",
@@ -159,17 +192,6 @@
       "url": "https://thefarmer.co.il/"
     },
     {
-      "id": "f_5679df92de62",
-      "name": "קיווי אדום",
-      "category": "פירות",
-      "price": 20,
-      "sizeQty": 0.5,
-      "unit": "kg",
-      "sizeText": "כ0.5 ק״ג",
-      "approx": true,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
       "id": "f_97076df71c62",
       "name": "קיווי צהוב",
       "category": "פירות",
@@ -177,17 +199,6 @@
       "sizeQty": 0.5,
       "unit": "kg",
       "sizeText": "כ0.5 ק״ג",
-      "approx": true,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
-      "id": "f_eba92aef6290",
-      "name": "קלמנטינה",
-      "category": "ירקות",
-      "price": 14,
-      "sizeQty": 1.4,
-      "unit": "kg",
-      "sizeText": "כ1.4 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -206,10 +217,10 @@
       "id": "f_88c5fe035b5f",
       "name": "תפוז",
       "category": "פירות",
-      "price": 24,
-      "sizeQty": 2.7,
+      "price": 20,
+      "sizeQty": 2.5,
       "unit": "kg",
-      "sizeText": "כ2.7 ק״ג",
+      "sizeText": "כ2.5 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -217,7 +228,7 @@
       "id": "f_383a1d44b58a",
       "name": "אשכולית אדומה",
       "category": "ירקות",
-      "price": 4,
+      "price": 3,
       "sizeQty": 1,
       "unit": "each",
       "sizeText": "ליחידה",
@@ -390,10 +401,21 @@
       "url": "https://thefarmer.co.il/"
     },
     {
+      "id": "f_87e3e1a42911",
+      "name": "דלעת יפנית",
+      "category": "ירקות",
+      "price": 9,
+      "sizeQty": 1,
+      "unit": "each",
+      "sizeText": "ליחידה",
+      "approx": false,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
       "id": "f_84a51d751d7f",
       "name": "דלעת ערמונים",
       "category": "ירקות",
-      "price": 8,
+      "price": 6,
       "sizeQty": 1,
       "unit": "each",
       "sizeText": "ליחידה",
@@ -500,6 +522,17 @@
       "url": "https://thefarmer.co.il/"
     },
     {
+      "id": "f_980f0538238a",
+      "name": "עגבניה שרי",
+      "category": "ירקות",
+      "price": 30,
+      "sizeQty": 1.2,
+      "unit": "kg",
+      "sizeText": "כ1.2 ק״ג",
+      "approx": true,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
       "id": "f_9f7dcb224a3e",
       "name": "עגבניה שרי מארז קטן",
       "category": "ירקות",
@@ -518,17 +551,6 @@
       "sizeQty": 0.4,
       "unit": "kg",
       "sizeText": "כ0.4 ק״ג",
-      "approx": true,
-      "url": "https://thefarmer.co.il/"
-    },
-    {
-      "id": "f_9325d456e465",
-      "name": "מיקס פלפל כתום צהוב",
-      "category": "ירקות",
-      "price": 18,
-      "sizeQty": 1.0,
-      "unit": "kg",
-      "sizeText": "כ1 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -581,9 +603,9 @@
       "name": "קישוא",
       "category": "ירקות",
       "price": 12,
-      "sizeQty": 1.0,
+      "sizeQty": 1.2,
       "unit": "kg",
-      "sizeText": "כ1 ק״ג",
+      "sizeText": "כ1.2 ק״ג",
       "approx": true,
       "url": "https://thefarmer.co.il/"
     },
@@ -591,7 +613,7 @@
       "id": "f_2da55a013846",
       "name": "מארז זוקיני",
       "category": "ירקות",
-      "price": 10,
+      "price": 8,
       "sizeQty": 1,
       "unit": "pack",
       "sizeText": "למארז",
@@ -602,7 +624,7 @@
       "id": "f_8e29c5e3526f",
       "name": "קולורבי",
       "category": "ירקות",
-      "price": 5,
+      "price": 4,
       "sizeQty": 1,
       "unit": "each",
       "sizeText": "ליחידה",
@@ -646,7 +668,7 @@
       "id": "f_9b8d208be8ba",
       "name": "שעועית ירוקה",
       "category": "ירקות",
-      "price": 14,
+      "price": 15,
       "sizeQty": 0.4,
       "unit": "kg",
       "sizeText": "כ400 גר",
@@ -753,6 +775,17 @@
       "url": "https://thefarmer.co.il/"
     },
     {
+      "id": "f_8a65acef6fc5",
+      "name": "שורש גינגר",
+      "category": "ירקות",
+      "price": 12,
+      "sizeQty": 1,
+      "unit": "pack",
+      "sizeText": "למארז",
+      "approx": false,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
       "id": "f_5d360cad7854",
       "name": "אספרגוס",
       "category": "ירקות",
@@ -778,7 +811,7 @@
       "id": "f_7a4dad0fe395",
       "name": "חסה לבבות",
       "category": "ירק עלים",
-      "price": 12,
+      "price": 14,
       "sizeQty": null,
       "unit": "unknown",
       "sizeText": "",
@@ -789,7 +822,7 @@
       "id": "f_130cd3c4106b",
       "name": "חסה לליק",
       "category": "ירק עלים",
-      "price": 12,
+      "price": 14,
       "sizeQty": null,
       "unit": "unknown",
       "sizeText": "",
@@ -800,7 +833,7 @@
       "id": "f_57bce3321078",
       "name": "חסה סלנובה",
       "category": "ירק עלים",
-      "price": 12,
+      "price": 14,
       "sizeQty": null,
       "unit": "unknown",
       "sizeText": "",
@@ -964,6 +997,17 @@
     {
       "id": "f_996774616c84",
       "name": "כרוב לבן מהדרין",
+      "category": "ירקות",
+      "price": 15,
+      "sizeQty": null,
+      "unit": "unknown",
+      "sizeText": "",
+      "approx": false,
+      "url": "https://thefarmer.co.il/"
+    },
+    {
+      "id": "f_359f54f5efbd",
+      "name": "כרוב אדום מהדרין",
       "category": "ירקות",
       "price": 15,
       "sizeQty": null,
