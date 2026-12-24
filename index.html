@@ -7,7 +7,7 @@
 .nav .meat-nav{border:1px solid transparent;text-decoration:none;color:#52665c;padding:11px 15px;white-space:nowrap;border-radius:12px;font-weight:650}.nav .meat-nav:hover{background:var(--mint);color:var(--green)}@media(max-width:640px){.nav .meat-nav{padding:10px 12px;font-size:13px}}</style></head><body>
 <header><div class="top"><div class="brand"><div class="logo">🥑</div><div><h1>Basketwise</h1><small>הסל החכם · Produce price tracker</small></div></div><span class="pill" id="sync-badge">Price tracker</span></div><div class="subtitle">The Farmer vs Rami Levy, Osher Ad & your favorite produce shop — ₪ / kg, ₪ / item, ₪ / pack</div></header>
 <main class="shell"><nav class="nav"><button type="button" data-tab="compare" class="active">📊 Compare baskets</button><button type="button" data-tab="prices">🏷️ Enter prices</button><button type="button" data-tab="catalog">🥬 Catalog</button><button type="button" data-tab="history">📈 Price history</button><button type="button" data-tab="settings">⚙️ Settings & backup</button><a class="meat-nav" href="meat.html">🥩 Meat & seafood</a></nav>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div><div class="card" style="margin-bottom:14px"><div class="panel-title"><h3>Import shopping receipt</h3><label class="btn secondary small" for="receipt-import" style="cursor:pointer">Import receipt JSON</label><input id="receipt-import" type="file" accept=".json,application/json" style="position:absolute;left:-10000px" aria-label="Import Basketwise receipt JSON"></div><p class="small muted" style="margin:0">Adds dated checkout prices and any meat orders to this device. Existing prices, baskets and receipts are preserved.</p><div id="receipt-preview" class="table-scroll"></div></div>
 <section id="tab-compare" class="tab active"><div class="panel-title"><div><h2>Your shopping basket</h2><div class="small muted">Enter amounts in kg, individual items, or comparable packages.</div></div><div class="controls"><button type="button" class="btn secondary small" id="clear-basket">Clear basket</button><button type="button" class="btn small" data-tab="catalog">+ Add products</button></div></div><div id="basket-status" class="info"></div><div id="chain-source-note" class="small muted" style="margin-bottom:14px"></div><div class="card" style="margin-bottom:14px"><div class="panel-title"><h3>🔎 Verified public supermarket sources</h3><span class="pill gray" id="chain-badge">Not connected</span></div><p class="small muted">Published regular shelf prices and separately dated checkout observations. Missing prices are not guessed.</p><div class="controls"><a class="btn secondary small" href="https://www.netunim.co.il/kesef/mechirei-mazon/snif/rami-levy-49" target="_blank" rel="noopener">Rami Levy · Beit Shemesh (Yigal Alon 4) ↗</a><a class="btn secondary small" href="https://www.netunim.co.il/kesef/mechirei-mazon/snif/osher-ad-16" target="_blank" rel="noopener">Osher Ad · Beit Shemesh ↗</a><button type="button" class="btn small" id="refresh-chains">Refresh published prices</button></div></div><div class="card" id="checkout-panel" style="margin-bottom:14px"><div class="panel-title"><h3>Osher Ad · latest checkout prices</h3><span class="pill">17 Dec 2026</span></div><p class="small muted">Naimi Mall, Beit Shemesh. Observed prices include offers where shown. Package sizes and varieties are matched conservatively; other stores' dates may differ.</p><div class="table-scroll" id="checkout-prices"></div></div><div class="summary-grid" id="scenario-cards"></div><div class="card" style="margin-top:14px"><div class="panel-title"><h3>Like-for-like price comparison</h3><span class="pill gray" id="fair-count"></span></div><div id="fair-compare"></div></div><div class="card" style="margin-top:14px"><div class="panel-title"><h3>What's in your basket</h3><span class="small muted" id="basket-count"></span></div><div id="basket-items"></div></div><div class="card" style="margin-top:14px"><div class="panel-title"><h3>Product-by-product comparison</h3></div><div class="table-scroll" id="comparison-table"></div></div></section>
 <section id="tab-prices" class="tab"><div class="panel-title"><div><h2>Log prices while shopping</h2><div class="small muted">Select a store; enter shelf prices. Every save adds a dated historical observation.</div></div></div><div class="card"><div class="controls"><label class="flex1" style="min-width:160px"><span class="controls-label">Store</span><select id="selected-store"></select></label><label class="flex1" style="min-width:140px"><span class="controls-label">Shopping date</span><input id="shop-date" type="date"/></label><label class="flex1" style="min-width:170px"><span class="controls-label">Find product</span><input id="prices-search" type="text" placeholder="e.g. אבוקדו / avocado"/></label><label style="min-width:140px"><span class="controls-label">Category</span><select id="prices-category"></select></label></div><p class="info" id="price-help">Prices are saved on this device. Export a backup in Settings.</p><div id="prices-list"></div></div></section>
 <section id="tab-catalog" class="tab"><div class="panel-title"><div><h2>Products</h2><div class="small muted">Search Farmer products, observed supermarket products, and your custom products.</div></div><span id="catalog-count" class="pill"></span></div><div class="card"><div class="controls"><input type="text" id="catalog-search" class="search" placeholder="Search in Hebrew or English..."/><select id="catalog-category" class="select"></select><button class="btn secondary small" id="refresh-prices">↻ Check latest Farmer prices</button></div><p id="farmer-source" class="small muted"></p><div class="product-grid" id="catalog-list"></div></div><div class="card" style="margin-top:14px"><h3>➕ Add a product not on The Farmer</h3><div class="controls" style="margin-top:10px"><input class="search" id="new-product-name" placeholder="Product name / שם מוצר"/><select id="new-product-unit" class="select"><option value="kg">Sold by kg</option><option value="each">Sold per item</option><option value="pack">Comparable pack</option></select><button class="btn" id="add-product">Add product</button></div></div></section>
@@ -1828,6 +1828,54 @@ byId('csv').onclick=()=>{let rows=[['store','product','date','price_ils','price_
 byId('import-chain-file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.mode!=='official_branch_files'||!data.branches||!Object.keys(data.branches).length)throw Error('Not a valid official supermarket snapshot');marketSnapshot=data;render();message('Imported official supermarket snapshot: '+dateStr(data.capturedAt))}catch(err){message('Import failed: '+err.message,true)}e.target.value=''};
 byId('restore-file').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let x=JSON.parse(await f.text());let raw=x.db||x;if(!Array.isArray(raw.stores)||!Array.isArray(raw.history)||!raw.basket)throw Error('Invalid backup format');if(confirm('Replace this device’s manual prices, stores and basket with the backup?')){db=raw;if(x.snapshot&&Array.isArray(x.snapshot.products))snapshot=x.snapshot;if(x.marketSnapshot&&x.marketSnapshot.branches)marketSnapshot=x.marketSnapshot;if(x.farmerHistory)window._farmerHistory=x.farmerHistory;if(x.supermarketHistory)window._supermarketHistory=x.supermarketHistory;save();tabs('compare');message('Backup successfully imported')}}catch(err){message('Import failed: '+err.message,true)}e.target.value=''};
 byId('reset-data').onclick=()=>{if(confirm('Remove ALL stored manual prices, custom stores and basket on this device? Export a backup first.')){db=initial();save();tabs('compare');message('Local data reset')}};
+
+// Receipt imports merge browser-local data; receipt contents are never sent to the server.
+const MEAT_STORAGE='basketwise_meat_orders_v1';
+function readReceipt(x,current,priorMeat,knownProducts,stamp){
+ const txt=v=>typeof v==='string'&&v.trim().length>0;
+ const positive=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
+ const amount=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+ const dateOK=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+ if(!x||x.schema!=='basketwise.receipt.v1'||!txt(x.receiptId)||!dateOK(x.date)||!Array.isArray(x.observations)||!Array.isArray(x.meatOrders)||(!x.observations.length&&!x.meatOrders.length)||!Array.isArray(priorMeat))throw Error('Not a valid Basketwise shopping receipt.');
+ const pending={...current,history:[...current.history],custom:[...current.custom]}, productMap=new Map(knownProducts.map(p=>[p.id,p]));
+ let pricesAdded=0,meatAdded=0;
+ for(const o of x.observations){
+  if(!o||!txt(o.pid)||!txt(o.name)||!txt(o.category)||!current.stores.some(s=>s.id===o.sid)||o.date!==x.date||!['kg','each','pack'].includes(o.unit)||!['kg','each','pack'].includes(o.basis)||!(o.basis==='pack'||o.basis===o.unit)||!positive(o.price)||!positive(o.packQty))throw Error('Invalid price observation.');
+  const known=productMap.get(o.pid);if(known&&known.unit!==o.unit)throw Error('Product unit mismatch: '+o.name);
+  if(!known){const p={id:o.pid,name:o.name,category:o.category,unit:o.unit,price:null,sizeQty:1,sizeText:''};pending.custom.push(p);productMap.set(p.id,p)}
+  if(pending.history.some(h=>h.receiptId===x.receiptId&&h.pid===o.pid&&h.sid===o.sid))continue;
+  pending.history.push({pid:o.pid,name:o.name,category:o.category,sid:o.sid,price:o.price,basis:o.basis,packQty:o.packQty,unit:o.unit,date:o.date,added:stamp,source:'Checkout price observation',note:typeof o.note==='string'?o.note:'',receiptId:x.receiptId});pricesAdded++;
+ }
+ const meatMap=new Map(priorMeat.map(o=>[o.id,o]));
+ for(const o of x.meatOrders){
+  if(!o||!txt(o.id)||!dateOK(o.date)||o.date!==x.date||!txt(o.store)||!amount(o.paid)||!Array.isArray(o.items)||!o.items.length)throw Error('Invalid meat order.');
+  const items=o.items.map(i=>{if(!i||!txt(i.name)||!['kg','each','pack'].includes(i.unit)||!positive(i.quantity)||!amount(i.price)||!amount(i.total))throw Error('Invalid meat order item.');return{name:i.name,unit:i.unit,quantity:i.quantity,price:i.price,total:i.total}});
+  if(!meatMap.has(o.id)){meatMap.set(o.id,{id:o.id,date:o.date,store:o.store,paid:o.paid,note:typeof o.note==='string'?o.note:'',items});meatAdded++}
+ }
+ return{pending,meat:[...meatMap.values()],pricesAdded,meatAdded};
+}
+function renderReceiptPreview(){
+ const entries=db.history.filter(h=>h.receiptId).sort((a,b)=>String(b.date).localeCompare(String(a.date))||b.added-a.added);
+ const recent=entries.length?entries.filter(h=>h.receiptId===entries[0].receiptId):[];
+ byId('receipt-preview').innerHTML=recent.length?'<p class="small muted">Latest imported checkout: '+safe(dateStr(recent[0].date))+' · '+safe(db.stores.find(s=>s.id===recent[0].sid)?.name||recent[0].sid)+'</p><table class="compare-table" style="min-width:340px"><thead><tr><th>Product</th><th>Paid unit price</th></tr></thead><tbody>'+recent.map(h=>'<tr><td class="he">'+safe(h.name)+'</td><td>'+money(h.price/(h.basis==='pack'?h.packQty:1))+' / '+safe(labelUnit(h.unit))+'</td></tr>').join('')+'</tbody></table>':'';
+}
+byId('receipt-import').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const raw=JSON.parse(await file.text()),oldMeat=localStorage.getItem(MEAT_STORAGE),parsed=JSON.parse(oldMeat||'[]'),out=readReceipt(raw,db,parsed,products(),Date.now());
+  if(out.pricesAdded||out.meatAdded){
+   // Save the meat key first; if the produce write fails, restore the previous meat value.
+   if(out.meatAdded)localStorage.setItem(MEAT_STORAGE,JSON.stringify(out.meat));
+   try{if(out.pricesAdded)localStorage.setItem(STORAGE,JSON.stringify(out.pending))}
+   catch(err){if(out.meatAdded){if(oldMeat===null)localStorage.removeItem(MEAT_STORAGE);else localStorage.setItem(MEAT_STORAGE,oldMeat)}throw err}
+   db=out.pending;render();
+  }
+  renderReceiptPreview();message(out.pricesAdded+' checkout price(s) and '+out.meatAdded+' meat order(s) imported. Existing entries kept.');
+ }catch(err){message('Import failed: '+err.message,true)}
+ finally{e.target.value=''}
+};
+renderReceiptPreview();
+
 render();updateFarmer(false);updateSupermarkets(false);
 })();
 </script></body></html>
